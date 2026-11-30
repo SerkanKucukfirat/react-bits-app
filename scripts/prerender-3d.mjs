@@ -53,3 +53,18 @@ if (process.env.LIVE === '1') {
   }
   console.log(`old-site redirects: ${n}`)
 }
+
+// Live site only: sitemap.xml and robots.txt for search engines, built from the same route list,
+// so a new device or blog post is listed automatically. heocademy only forwards to another site.
+if (process.env.LIVE === '1') {
+  const SITE = 'https://www.slimwell.com.tr/'
+  const urls = ['', ...routes.filter(r => r !== 'heocademy')].map(r => SITE + (r ? r + '/' : ''))
+  fs.writeFileSync(
+    path.join(dist, 'sitemap.xml'),
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n') +
+      '\n</urlset>\n',
+  )
+  fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`)
+  console.log(`sitemap: ${urls.length} urls`)
+}

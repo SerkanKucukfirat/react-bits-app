@@ -34,6 +34,15 @@ export const HEOCADEMY_URL = 'https://slimwell.heocademy.com'
 
 // The classic site sits one level up from /3d/
 export const CLASSIC = import.meta.env.BASE_URL.replace(/3d\/$/, '')
+// Slider and brand images: a 1242 px copy for ordinary screens, the 1672 px original for sharp (retina) ones.
+// Images without a "-1242" copy are served as they are.
+const HAS_1242 = /\/(Playskin|Protokol-Stria|Casmara|Ericson|Wishpro|Cryo|slider-1)\.webp$/
+export const imgProps = (src: string, sizes: string) =>
+  HAS_1242.test(src)
+    ? { src, srcSet: `${src.replace(/\.webp$/, '-1242.webp')} 1242w, ${src} 1672w`, sizes, width: 1672, height: 941 }
+    : src.endsWith('1100x619.webp')
+      ? { src, width: 1100, height: 619 }
+      : { src }
 export const devicePage = (d: Device) => `/cihazlar/${d.slug}`
 
 // The large banners from the slimwell.com.tr homepage sliders
@@ -80,7 +89,7 @@ export const slides: Slide[] = [
     tone: '#6fb6ff',
   },
   {
-    image: `${UPLOADS}2026/10/Cryo.png`,
+    image: `${UPLOADS}2026/10/Cryo.webp`,
     eyebrow: 'Yeni · Cryo',
     title: 'Cryo Q One',
     tab: 'Cryo Q One',
@@ -88,7 +97,7 @@ export const slides: Slide[] = [
     tone: '#9fd8ff',
   },
   {
-    image: `${UPLOADS}2026/09/slider-1.png`,
+    image: `${UPLOADS}2026/09/slider-1.webp`,
     eyebrow: 'Diyetisyenlerin tercihi',
     title: 'Infra Step · Rollshape · Infrashape · Vacu Activ',
     tab: 'Cihaz ailesi',
@@ -96,7 +105,7 @@ export const slides: Slide[] = [
     tone: '#dfe6f0',
   },
   {
-    image: `${UPLOADS}2026/08/1100x619.jpg.jpeg`,
+    image: `${UPLOADS}2026/08/1100x619.webp`,
     eyebrow: '17–20 Aralık · Gloria Verde Resort',
     title: 'Yıldızlar Kongresi 2026',
     tab: 'Yıldızlar Kongresi',

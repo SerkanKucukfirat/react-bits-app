@@ -242,11 +242,11 @@ export const featuredDevices = [
 ]
 
 export const brands = [
-  { name: 'Playskin', image: `${UPLOADS}2026/10/Playskin.png`, url: 'https://www.playskin.com.tr/' },
-  { name: 'Protocol Stria', image: `${UPLOADS}2026/10/Protokol-Stria.png`, url: 'https://protocolstria.com/' },
-  { name: 'Casmara', image: `${UPLOADS}2026/10/Casmara.png`, url: 'https://www.casmaratr.com/' },
-  { name: 'Ericson Laboratoire', image: `${UPLOADS}2026/10/Ericson.png`, url: 'https://www.ericsonlaboratoireturkiye.com.tr/' },
-  { name: 'WishPro', image: `${UPLOADS}2026/10/Wishpro.png`, url: 'https://wishproturkiye.com/' },
+  { name: 'Playskin', image: `${UPLOADS}2026/10/Playskin.webp`, url: 'https://www.playskin.com.tr/' },
+  { name: 'Protocol Stria', image: `${UPLOADS}2026/10/Protokol-Stria.webp`, url: 'https://protocolstria.com/' },
+  { name: 'Casmara', image: `${UPLOADS}2026/10/Casmara.webp`, url: 'https://www.casmaratr.com/' },
+  { name: 'Ericson Laboratoire', image: `${UPLOADS}2026/10/Ericson.webp`, url: 'https://www.ericsonlaboratoireturkiye.com.tr/' },
+  { name: 'WishPro', image: `${UPLOADS}2026/10/Wishpro.webp`, url: 'https://wishproturkiye.com/' },
 ]
 
 export const stats = [

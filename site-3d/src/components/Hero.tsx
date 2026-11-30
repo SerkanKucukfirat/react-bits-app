@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { slides } from '../content'
+import { slides, imgProps } from '../content'
 import ParticleField from './ParticleField'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -112,7 +112,7 @@ export default function Hero() {
                   className={`slide ${i === index ? 'is-active' : ''} ${i === prev ? 'is-prev' : ''}`}
                   aria-hidden={i !== index}
                 >
-                  <img src={sl.image} alt={sl.title} loading={i < 2 ? 'eager' : 'lazy'} draggable={false} />
+                  <img {...imgProps(sl.image, '(max-width: 760px) 94vw, min(1242px, 86vw)')} alt={sl.title} loading={i < 2 ? 'eager' : 'lazy'} draggable={false} />
                 </div>
               ))}
               <div className="screen-sheen" />

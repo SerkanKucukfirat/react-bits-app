@@ -17,6 +17,7 @@ import {
   brands,
   stats,
   technologies,
+  imgProps,
 } from '../content'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -210,7 +211,7 @@ export function Brands() {
       <div className="brand-grid">
         {brands.map((b, i) => (
           <a key={b.name} href={b.url} target="_blank" rel="noreferrer" className={`brand-card ${i === 0 ? 'wide' : ''}`}>
-            <img src={b.image} alt={b.name} loading="lazy" />
+            <img {...imgProps(b.image, i === 0 ? '(max-width: 760px) 94vw, min(1242px, 92vw)' : '(max-width: 760px) 94vw, 46vw')} alt={b.name} loading="lazy" />
             <span className="brand-name">
               {b.name} <i>↗</i>
             </span>

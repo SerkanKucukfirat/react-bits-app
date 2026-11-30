@@ -25,6 +25,7 @@ import {
   faqs,
   privacySections,
   stats,
+  imgProps,
 } from '../content'
 
 const CRUMB = [{ to: '/hakkimizda', label: 'Kurumsal' }]
@@ -87,7 +88,7 @@ export function BrandsPage() {
         {brands.map((b, i) => (
           <a key={b.name} href={b.url} target="_blank" rel="noreferrer" className="brand-row reveal" onPointerMove={tilt} onPointerLeave={untilt}>
             <div className="brand-row-inner">
-              <img src={b.image} alt={b.name} loading={i < 2 ? 'eager' : 'lazy'} />
+              <img {...imgProps(b.image, '(max-width: 760px) 94vw, min(1242px, 92vw)')} alt={b.name} loading={i < 2 ? 'eager' : 'lazy'} />
               <div className="brand-row-caption">
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 <strong>{b.name}</strong>
