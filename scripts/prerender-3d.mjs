@@ -25,9 +25,19 @@ const routes = [
   ...slugs.map(s => `cihazlar/${s}`),
   ...posts.map(s => `blog/${s}`),
 ]
+// blog posts get their own title and description in the static HTML, so search engines see them before any script runs
+const postMeta = Object.fromEntries(JSON.parse(fs.readFileSync('site-3d/src/blog/index.json', 'utf8')).map(p => [`blog/${p.slug}`, p]))
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const pageHtml = r => {
+  const p = postMeta[r]
+  if (!p) return html
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.seoTitle || `${p.title} — Slimwell Group`)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(p.description || p.excerpt)}" />`)
+}
 for (const r of routes) {
   fs.mkdirSync(path.join(dist, r), { recursive: true })
-  fs.writeFileSync(path.join(dist, r, 'index.html'), html)
+  fs.writeFileSync(path.join(dist, r, 'index.html'), pageHtml(r))
 }
 fs.writeFileSync(path.join(dist, '404.html'), html)
 console.log(`prerendered ${routes.length} routes (${slugs.length} devices, ${posts.length} posts)`)

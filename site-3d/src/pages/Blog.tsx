@@ -72,6 +72,17 @@ export function BlogPost() {
     }
   }, [meta])
 
+  // a post may carry its own search title and description (set after PageHero's default title)
+  useEffect(() => {
+    if (!meta) return
+    const m = meta as { title: string; excerpt: string; seoTitle?: string; description?: string }
+    if (m.seoTitle) document.title = m.seoTitle
+    const tag = document.querySelector('meta[name="description"]')
+    const before = tag?.getAttribute('content') ?? ''
+    tag?.setAttribute('content', m.description || m.excerpt)
+    return () => tag?.setAttribute('content', before)
+  }, [meta])
+
   useReveal(ref, [slug, html])
 
   if (!meta) return <NotFound />
