@@ -183,10 +183,29 @@ function Nav() {
   )
 }
 
+// The site changes pages without reloading, so the tags in index.html only see the first page.
+// Each later page change is reported here: Meta Pixel PageView, and a dataLayer event for GTM
+// (GA4 itself also counts these through its "page changes based on browser history" setting).
+type Tracking = { fbq?: (...args: unknown[]) => void; dataLayer?: unknown[] }
+function usePageTracking() {
+  const { pathname } = useLocation()
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    const w = window as unknown as Tracking
+    w.fbq?.('track', 'PageView')
+    w.dataLayer?.push({ event: 'virtual_page_view', page_path: pathname, page_location: location.href })
+  }, [pathname])
+}
+
 export default function Layout() {
   const curtain = useRef<HTMLDivElement>(null)
   useSmoothScroll()
   usePageChange(curtain)
+  usePageTracking()
   return (
     <>
       <div className="grain" aria-hidden />
