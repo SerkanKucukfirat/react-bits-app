@@ -134,7 +134,7 @@ const CUTOUTS = new Set([
   'beautyline', 'bodyshape', 'bodyslimmer', 'rollslimmer', 'infraslimmer', 'activcouch', 'couchslimmer',
 ])
 // bump when a cutout file is replaced, so browsers drop the cached old image
-const CUTOUT_VERSION = '6'
+const CUTOUT_VERSION = '7'
 export const cutoutOf = (d: Device) => (CUTOUTS.has(d.slug) ? `${CLASSIC}devices/3d/${d.slug}.webp?v=${CUTOUT_VERSION}` : undefined)
 
 export const corporatePages = [
