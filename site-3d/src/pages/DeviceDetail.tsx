@@ -3,7 +3,8 @@ import { gsap } from 'gsap'
 import { Link, useParams } from 'react-router-dom'
 import ParticleField from '../components/ParticleField'
 import { useReveal } from '../components/useReveal'
-import { PHONE, PHONE_HREF, WHATSAPP, bySlug, categories, cutoutOf, devicePage, devices } from '../content'
+import { PHONE, PHONE_HREF, WHATSAPP, bySlug, categories, cutoutOf, devicePage, devices, longevityDevices } from '../content'
+import { SessionSteps } from './Longevity'
 import { DeviceCard } from './Devices'
 import NotFound from './NotFound'
 
@@ -49,7 +50,8 @@ export default function DeviceDetail() {
   const next = devices[(idx + 1) % devices.length]
   // first sentence as the lead; the full text follows below
   const lead = d.description[0].split(/(?<=[.!])\s/)[0]
-  const related = devices.filter(x => x.categorySlug === d.categorySlug && x.slug !== d.slug)
+  const lon = d.longevity
+  const related = (lon ? longevityDevices : devices.filter(x => x.categorySlug === d.categorySlug)).filter(x => x.slug !== d.slug)
 
   return (
     <div ref={page} key={d.slug}>
@@ -75,10 +77,16 @@ export default function DeviceDetail() {
               <Link to={`/cihazlar?kategori=${d.categorySlug}`}>{cat?.name}</Link>
             </nav>
             <p className="eyebrow">
-              <span className="dot" /> {cat?.name}
+              <span className="dot" /> <span lang={cat?.slug === 'longevity' ? 'en' : undefined}>{cat?.name}</span>
             </p>
             <h1 className="dd-title">{d.name}</h1>
-            <p className="dd-lead">{lead}</p>
+            <p className="dd-lead">{lon ? lon.tagline : lead}</p>
+            {lon && (
+              <p className="dd-session">
+                <span>Seans süresi</span>
+                <strong>{lon.session}</strong>
+              </p>
+            )}
             <div className="dd-actions">
               <a className="btn light" href={WHATSAPP} target="_blank" rel="noreferrer">
                 Bilgi al <span>↗</span>
@@ -118,9 +126,20 @@ export default function DeviceDetail() {
           </div>
         </div>
 
+        {lon && (
+          <div className="wrap dd-process">
+            <h2 className="reveal">{lon.process}</h2>
+            <SessionSteps info={lon} />
+            <div className="lon-result reveal">
+              <h3>Seans sonunda</h3>
+              <p>{lon.result}</p>
+            </div>
+          </div>
+        )}
+
         {related.length > 0 && (
           <div className="wrap dd-related">
-            <h2 className="reveal">Aynı seriden</h2>
+            <h2 className="reveal">{lon ? 'Longevity serisi' : 'Aynı seriden'}</h2>
             <div className="dgrid">
               {related.map(r => (
                 <DeviceCard key={r.slug} d={r} />

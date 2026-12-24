@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { slides, imgProps } from '../content'
+import { Link } from 'react-router-dom'
+import { slides, imgProps, devicePage } from '../content'
 import ParticleField from './ParticleField'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -109,18 +110,29 @@ export default function Hero() {
               {slides.map((sl, i) => (
                 <div
                   key={sl.title}
-                  className={`slide ${i === index ? 'is-active' : ''} ${i === prev ? 'is-prev' : ''}`}
+                  className={`slide ${i === index ? 'is-active' : ''} ${i === prev ? 'is-prev' : ''} ${sl.series ? 'is-series' : ''}`}
                   aria-hidden={i !== index}
                 >
                   <img {...imgProps(sl.image, '(max-width: 760px) 94vw, min(1242px, 86vw)')} alt={sl.title} loading={i < 2 ? 'eager' : 'lazy'} draggable={false} />
                 </div>
               ))}
               <div className="screen-sheen" />
-              <div className="screen-caption" key={index}>
+              {s.to && <Link className="screen-link" to={s.to} aria-label={`${s.title} sayfasını aç`} />}
+              <div className={`screen-caption ${s.series ? 'is-series' : ''}`} key={index}>
                 <span className="eyebrow">{s.eyebrow}</span>
                 <strong>{s.title}</strong>
                 <span>{s.text}</span>
               </div>
+              {s.series && (
+                <div className="screen-series">
+                  {s.series.map(d => (
+                    <Link key={d.slug} to={devicePage(d)}>
+                      <strong>{d.name}</strong>
+                      <span>{d.longevity!.type}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
               <button className="screen-arrow left" aria-label="Önceki" onClick={() => go(index - 1)}>
                 ←
               </button>

@@ -1,4 +1,4 @@
-import { brands, categories, devices, type Device } from '@shared/data'
+import { brands, categories, devices, longevityDevices, type Device } from '@shared/data'
 
 export { brands, devices, categories, type Device }
 export {
@@ -19,6 +19,8 @@ export {
   WHATSAPP,
   bySlug,
   fairs,
+  inCategory,
+  longevityDevices,
   faqs,
   privacySections,
   stats,
@@ -36,7 +38,7 @@ export const HEOCADEMY_URL = 'https://slimwell.heocademy.com'
 export const CLASSIC = import.meta.env.BASE_URL.replace(/3d\/$/, '')
 // Slider and brand images: a 1242 px copy for ordinary screens, the 1672 px original for sharp (retina) ones.
 // Images without a "-1242" copy are served as they are.
-const HAS_1242 = /\/(Playskin|Protokol-Stria|Casmara|Ericson|Wishpro|Cryo|slider-1)\.webp$/
+const HAS_1242 = /\/(Playskin|Protokol-Stria|Casmara|Ericson|Wishpro|Cryo|slider-1|Longevity)\.webp$/
 export const imgProps = (src: string, sizes: string) =>
   HAS_1242.test(src)
     ? { src, srcSet: `${src.replace(/\.webp$/, '-1242.webp')} 1242w, ${src} 1672w`, sizes, width: 1672, height: 941 }
@@ -46,8 +48,19 @@ export const imgProps = (src: string, sizes: string) =>
 export const devicePage = (d: Device) => `/cihazlar/${d.slug}`
 
 // The large banners from the slimwell.com.tr homepage sliders
-export type Slide = { image: string; eyebrow: string; title: string; tab: string; text: string; tone: string }
+export type Slide = { image: string; eyebrow: string; title: string; tab: string; text: string; tone: string; to?: string; series?: Device[] }
 export const slides: Slide[] = [
+  {
+    // the devices stand in five equal columns of the picture; their names are laid over it as links
+    image: `${UPLOADS}2026/12/Longevity.webp`,
+    eyebrow: 'Yeni seri',
+    title: 'Longevity serisi',
+    tab: 'Longevity',
+    text: 'Beş cihaz, tek bir yenilenme yolculuğu.',
+    tone: '#ff5a4d',
+    to: '/longevity',
+    series: longevityDevices,
+  },
   {
     image: brands.find(b => b.name === 'Playskin')!.image,
     eyebrow: 'Kore cam cilt',
@@ -116,6 +129,7 @@ export const slides: Slide[] = [
 
 // Devices that have a transparent cut-out in public/devices/3d
 const CUTOUTS = new Set([
+  'halo-renew', 'pemf-bed', 'red-couch-360', 'red-couch-oxy',
   'cryo-q-one', 'infra-step', 'rollshape', 'infrashape', 'vacuactiv', 'hydroshape', 'rollbeautyline', 'aquaslimmer', 'activshape', 'emfit-plus-neo',
   'beautyline', 'bodyshape', 'bodyslimmer', 'rollslimmer', 'infraslimmer', 'activcouch', 'couchslimmer',
 ])
@@ -136,6 +150,10 @@ export const corporatePages = [
 // Devices shown in the 3D showroom (product shots on white)
 export const showroom = [
   'cryo-q-one',
+  'halo-renew',
+  'pemf-bed',
+  'red-couch-360',
+  'red-couch-oxy',
   'infra-step',
   'rollshape',
   'infrashape',

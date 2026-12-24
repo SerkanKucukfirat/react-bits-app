@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { Link, useSearchParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { tilt, untilt } from '../components/useReveal'
-import { categories, cutoutOf, devicePage, devices, type Device } from '../content'
+import { categories, cutoutOf, devicePage, devices, inCategory, type Device } from '../content'
 
 export function DeviceCard({ d }: { d: Device }) {
   const cut = cutoutOf(d)
@@ -15,7 +15,7 @@ export function DeviceCard({ d }: { d: Device }) {
           <img src={cut ?? d.image} alt={d.name} loading="lazy" />
         </div>
         <div className="dcard-text">
-          <span className="dcard-cat">{cat}</span>
+          <span className="dcard-cat" lang={d.categorySlug === 'longevity' ? 'en' : undefined}>{cat}</span>
           <strong>{d.name}</strong>
         </div>
         <span className="dcard-arrow">↗</span>
@@ -27,7 +27,7 @@ export function DeviceCard({ d }: { d: Device }) {
 export default function Devices() {
   const [params, setParams] = useSearchParams()
   const active = params.get('kategori') ?? ''
-  const list = active ? devices.filter(d => d.categorySlug === active) : devices
+  const list = active ? devices.filter(d => inCategory(d, active)) : devices
   const grid = useRef<HTMLDivElement>(null)
   const activeName = categories.find(c => c.slug === active)?.name
 
@@ -56,7 +56,7 @@ export default function Devices() {
               Tümü <em>{devices.length}</em>
             </button>
             {categories.map(c => {
-              const n = devices.filter(d => d.categorySlug === c.slug).length
+              const n = devices.filter(d => inCategory(d, c.slug)).length
               return (
                 <button
                   key={c.slug}

@@ -3,7 +3,7 @@ import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { CLASSIC, HEOCADEMY_URL, LOGO, WHATSAPP, categories, corporatePages } from '../content'
+import { CLASSIC, HEOCADEMY_URL, LOGO, WHATSAPP, categories, corporatePages, devicePage, longevityDevices } from '../content'
 import { Footer } from './Sections'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -120,6 +120,17 @@ function Nav() {
               ))}
             </div>
           </div>
+          <div className="nav-item" onClick={closeDrop} onMouseLeave={reopenDrop}>
+            <NavLink to="/longevity">Longevity</NavLink>
+            <div className="nav-drop">
+              <Link to="/longevity">Tüm seri</Link>
+              {longevityDevices.map(d => (
+                <Link key={d.slug} to={devicePage(d)}>
+                  {d.name}
+                </Link>
+              ))}
+            </div>
+          </div>
           <NavLink to="/markalar">Markalar</NavLink>
           <div className="nav-item" onClick={closeDrop} onMouseLeave={reopenDrop}>
             <NavLink to="/hakkimizda" className={() => (corporatePages.some(p => p.to === pathname) ? 'active' : '')}>
@@ -158,6 +169,7 @@ function Nav() {
         <div className="mobile-menu-inner">
           <Link to="/">Ana sayfa</Link>
           <Link to="/cihazlar">Cihazlar</Link>
+          <Link to="/longevity">Longevity</Link>
           <Link to="/markalar">Markalar</Link>
           <span className="mobile-label">Kurumsal</span>
           {corporatePages.map(p => (

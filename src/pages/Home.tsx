@@ -238,7 +238,7 @@ function FeaturedDevices() {
 function AllDevices() {
   return (
     <section className="px-4 py-28 sm:px-6">
-      <SectionHeading eyebrow="Tüm cihazlar" title="17 cihaz, tek çatı altında" text="İmleci kartların üzerinde gezdirin." />
+      <SectionHeading eyebrow="Tüm cihazlar" title={`${devices.length} cihaz, tek çatı altında`} text="İmleci kartların üzerinde gezdirin." />
       <div className="mx-auto max-w-7xl">
         <ChromaGrid
           items={devices.map(d => ({ image: d.image, title: d.name, subtitle: d.category, url: to(devicePath(d)), alt: d.name }))}

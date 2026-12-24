@@ -16,6 +16,7 @@ import ServicePage from './pages/Service'
 import DeviceDetail from './pages/DeviceDetail'
 import Devices from './pages/Devices'
 import Home from './pages/Home'
+import LongevityPage from './pages/Longevity'
 import NotFound from './pages/NotFound'
 
 // The 3D site is served from <base>/3d/; strip the trailing slash for the router
@@ -29,6 +30,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="cihazlar" element={<Devices />} />
           <Route path="cihazlar/:slug" element={<DeviceDetail />} />
+          <Route path="longevity" element={<LongevityPage />} />
           <Route path="markalar" element={<BrandsPage />} />
           <Route path="hakkimizda" element={<AboutPage />} />
           <Route path="is-ortaklarimiz" element={<PartnersPage />} />

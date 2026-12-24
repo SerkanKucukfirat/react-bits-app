@@ -3,13 +3,13 @@ import { useSearchParams } from 'react-router-dom'
 
 import ContactCta from '@/components/ContactCta'
 import PageHero from '@/components/PageHero'
-import { categories, devicePath, devices } from '@/data'
+import { categories, devicePath, devices, inCategory } from '@/data'
 import { to } from '@/lib/paths'
 
 function Devices() {
   const [params, setParams] = useSearchParams()
   const active = params.get('kategori')
-  const visible = active ? devices.filter(d => d.categorySlug === active) : devices
+  const visible = active ? devices.filter(d => inCategory(d, active)) : devices
 
   const select = (slug: string | null) => setParams(slug ? { kategori: slug } : {}, { replace: true, preventScrollReset: true })
 

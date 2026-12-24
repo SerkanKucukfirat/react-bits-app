@@ -22,6 +22,7 @@ export const BUILDING_IMAGE = `${UPLOADS}2023/11/slimwell.png`
 export type Category = { slug: string; name: string }
 
 export const categories: Category[] = [
+  { slug: 'longevity', name: 'Longevity' },
   { slug: 'cryo', name: 'Cryo' },
   { slug: 'merdiven', name: 'Merdiven' },
   { slug: 'vakumlu-yurume-ve-kosma-bantlari', name: 'Vakumlu Yürüme ve Koşma Bantları' },
@@ -41,6 +42,7 @@ export type Device = {
   image: string
   description: string[]
   features: string[]
+  longevity?: Longevity
 }
 
 const VACUUM_TREADMILL = (name: string) => [
@@ -60,7 +62,86 @@ const COLOR_CABIN = 'Dış kabin istenilen renkte üretilebilir'
 const MASSAGE_FEATURES = ['5 masaj programı', '4 bölgeli masaj', 'Isıtma fonksiyonu', 'Yüksek kaliteli eko deri', 'Ergonomik şekil', 'Uzaktan kumanda', 'İstenilen renkte üretilebilir']
 const TREADMILL_FEATURES = ['Dokunmatik ekran', COLOR_CABIN, 'Kolajen teknolojisi', 'Aroma haznesi', 'Vakum paneli', 'IR infrared (ısı)', 'Renk teknolojisi', 'Hava iyonizasyonu']
 
-type DeviceInput = Omit<Device, 'image' | 'category'> & { image: string }
+type DeviceInput = Omit<Device, 'image' | 'category' | 'longevity'> & { image: string }
+
+// Longevity series: texts taken from Slimwell's own presentation (session time, what happens in it, the result)
+export type Longevity = {
+  type: string // short, for the slider
+  kind: string
+  tagline: string
+  session: string
+  process: string
+  steps: { title: string; text: string }[]
+  result: string
+}
+
+const LONGEVITY: Record<string, Longevity> = {
+  'cryo-q-one': {
+    type: 'Kriyoterapi kabini',
+    kind: 'Tüm vücut elektrikli kriyoterapi',
+    tagline: '−110°C azotsuz soğuk hava ile hücresel gençleştirme, ödem atımı ve kalori yakımı.',
+    session: '2–3 dakika',
+    process: 'Soğuk terapinin biyolojik etkisi',
+    steps: [
+      { title: '2–3 dakikalık −110°C termal şok', text: 'Azotsuz kuru soğuk hava deri reseptörlerini uyarır; beyin acil onarım sinyali göndererek soğuk şok proteinlerini aktive eder.' },
+      { title: 'Damar pompası ve doku yenileme', text: 'Önce daralan damarlar kabin çıkışında hızla genişler; dokulara oksijen ve besin dolu taze kan pompalanarak hücreler yenilenir.' },
+      { title: 'Kahverengi yağ aktivasyonu', text: 'Vücut çekirdek ısısını korumak için beyaz yağ depolarını enerji yakan kahverengi yağ dokusuna dönüştürür.' },
+    ],
+    result: '3 dakikalık seans sonunda gözenekler anında sıkılaşır, ödem atılır; metabolizma saatlerce yüksek hızda kalori yakmaya devam ederek vücutta belirgin incelme ve sıkılaşma sağlar.',
+  },
+  'halo-renew': {
+    type: 'Longevity kapsülü',
+    kind: 'Çok terapili longevity ve detoks kapsülü',
+    tagline: 'Kuru ve ıslak tuz terapisi, kırmızı/NIR LED ışık, saf oksijen ve radyan ısı.',
+    session: '30–35 dakika',
+    process: 'Tuz ve LED terapinin biyolojik etkisi',
+    steps: [
+      { title: 'İlk 15 dakika kuru Himalaya tuzu', text: 'Mikro tuz aerosolü hava kirliliğinin tıkadığı sinüsleri ve akciğerleri açar, dokuyu canlandırır ve hücresel oksijenlenmeyi artırır.' },
+      { title: 'Sonraki 15–20 dakika ıslak tuz sisi ve radyan ısı', text: 'Nemli tuz minerali ve radyan ısı gözenekleri açarak derin terleme ve lenfatik ödem atımını başlatır.' },
+      { title: '630–850 nm kırmızı LED ve oksijen', text: 'Seans boyunca verilen kırmızı/NIR ışık mitokondrilerde ATP enerjisini yükselterek kolajen sentezini tetikler.' },
+    ],
+    result: 'Yoğun ödem atımı ve hızlanan lenf dolaşımı sayesinde danışan kapsülden çıktığı anda 3–4 cm incelir; cildi arınmış, parlak ve sıkılaşmış bir forma kavuşur.',
+  },
+  'pemf-bed': {
+    type: 'PEMF yatağı',
+    kind: 'Manyetik frekans ve lav taşı yatağı',
+    tagline: 'Doğal lav taşı ısısı, kırmızı/NIR LED terapi, PEMF ve uzak kızılötesi sistem.',
+    session: '30–45 dakika',
+    process: 'Lav taşı, LED ve PEMF’in biyolojik etkisi',
+    steps: [
+      { title: '3.000 yıllık lav taşı ve LED sinerjisi', text: '3.000 yıl önce keşfedilen volkanik lav taşlarının derin mineral ısısı kasları çözer; 660/850 nm LED ışıkla birleştiğinde doku emilimi ve gençleşme katlanır.' },
+      { title: 'PEMF manyetik şarj (3–64 Hz)', text: '30–45 dakika boyunca hücre zarının elektriksel voltajını yeniler, yavaşlayan bazal metabolizmayı canlandırır.' },
+      { title: 'Uzak kızılötesi (6–\u206014\u00a0μm) derin terleme', text: 'Deri altı yağ dokusunu ısıtarak pasif kalori yakımı ve ağır metal/toksin detoksu sağlar.' },
+    ],
+    result: 'Derin kızılötesi terleme ve hızlanan hücre metabolizması sayesinde ödem atılır, vücutta ölçülebilir incelme ve sıkılaşma sağlanırken kas ağrıları tamamen hafifler.',
+  },
+  'red-couch-360': {
+    type: 'Kırmızı ışık koltuğu',
+    kind: '360° fotobiyomodülasyon yatağı',
+    tagline: 'Alttan LED şilte ve üstten çift LED lamba ile 360 derece kırmızı ışık terapisi.',
+    session: '15–30 dakika',
+    process: '360° LED terapinin biyolojik etkisi',
+    steps: [
+      { title: '15–30 dakika 360° ışık banyosu', text: 'Alttan ve üstten 630–850 nm dalga boyu deri altı 10 mm derinliğe ulaşarak tüm vücut hücrelerini aynı anda uyarır.' },
+      { title: 'Yağ hücrelerinde gözenek açılımı (lipoliz)', text: 'Yakın kızılötesi ışık adipoz (yağ) hücrelerinin zarında geçici gözenekler açarak depolanan yağ asitlerinin serbest kalmasını sağlar.' },
+      { title: 'Ayarlanabilir ısı ve kolajen sentezi', text: 'Yatak ısısı damarları genişleterek ışık emilimini katlar, fibroblastları uyararak cildi içeriden onarır.' },
+    ],
+    result: 'Serbest kalan yağ asitlerinin metabolize edilmesi ve artan kolajen üretimiyle bölgesel incelme hızlanır; gevşemiş doku toparlanarak gözle görülür sıkılaşma sağlanır.',
+  },
+  'red-couch-oxy': {
+    type: 'Kırmızı ışık koltuğu',
+    kind: 'Oksijen, 1.080 LED ve 4 bölgeli masaj şezlongu',
+    tagline: 'Kırmızı ışık minderi, oksijen beslemeli 6 renkli yüz maskesi ve lenf masajı.',
+    session: '20–30 dakika',
+    process: 'Oksijen ve LED terapinin biyolojik etkisi',
+    steps: [
+      { title: '20–30 dakika eşzamanlı yüz ve vücut bakımı', text: '1.080 LED vücutta kolajen üretirken, oksijen beslemeli 6 renkli maske yüz ve gıdı bölgesini hücresel düzeyde yeniler.' },
+      { title: '4 bölgeli ritmik lenf masajı', text: 'Bacak, kalça, bel ve sırt bölgelerine uygulanan masaj birikmiş ödemi ve toksinleri lenf kanallarına yönlendirir.' },
+      { title: 'Termal ısı ve saf oksijen desteği', text: 'Yükselen doku oksijeni yağ yakım metabolizmasını destekler ve cildin elastin liflerini güçlendirir.' },
+    ],
+    result: 'Lenfatik ödemin çözülmesiyle vücut hatlarında anında incelme ve hafifleme gerçekleşir; yüz ovali ve vücut cildi sıkılaşarak porselen parlaklığı kazanır.',
+  },
+}
 
 const deviceInputs: DeviceInput[] = [
   {
@@ -73,6 +154,38 @@ const deviceInputs: DeviceInput[] = [
       'Teknolojik tasarımıyla öne çıkan Cryo Q One, kontrollü soğuk uygulama deneyimini profesyonel bir sistem içerisinde sunarak recovery ve wellness rutinlerine farklı bir yaklaşım kazandırır.',
     ],
     features: ['−110°C’ye varan soğuk deneyimi', 'Dokunmatik ekran'],
+  },
+  {
+    slug: 'halo-renew',
+    name: 'Halo ReNew',
+    categorySlug: 'longevity',
+    image: 'local:3d/halo-renew.webp',
+    description: ['Halo ReNew; kuru ve ıslak tuz terapisini, kırmızı/NIR LED ışığı, saf oksijeni ve radyan ısıyı tek kapsülde buluşturan çok terapili longevity ve detoks kapsülüdür.'],
+    features: ['Kuru Himalaya tuzu', 'Islak tuz sisi', '630–850 nm kırmızı/NIR LED', 'Saf oksijen', 'Radyan ısı'],
+  },
+  {
+    slug: 'pemf-bed',
+    name: 'PEMF Bed',
+    categorySlug: 'longevity',
+    image: 'local:3d/pemf-bed.webp',
+    description: ['PEMF Bed; doğal lav taşı ısısını, kırmızı/NIR LED terapiyi, PEMF manyetik frekansı ve uzak kızılötesini tek yatakta birleştirir.'],
+    features: ['Doğal lav taşı ısısı', '660/850 nm LED', 'PEMF (3–64 Hz)', 'Uzak kızılötesi (6–14 μm)'],
+  },
+  {
+    slug: 'red-couch-360',
+    name: 'Red Couch 360',
+    categorySlug: 'longevity',
+    image: 'local:3d/red-couch-360.webp',
+    description: ['Red Couch 360, alttan LED şilte ve üstten çift LED lamba ile vücuda 360 derece kırmızı ışık terapisi uygulayan fotobiyomodülasyon yatağıdır.'],
+    features: ['Alttan LED şilte', 'Üstten çift LED lamba', '630–850 nm dalga boyu', 'Ayarlanabilir ısı'],
+  },
+  {
+    slug: 'red-couch-oxy',
+    name: 'Red Couch Oxy',
+    categorySlug: 'longevity',
+    image: 'local:3d/red-couch-oxy.webp',
+    description: ['Red Couch Oxy; kırmızı ışık minderini, oksijen beslemeli 6 renkli yüz maskesini ve 4 bölgeli lenf masajını bir araya getiren şezlongdur.'],
+    features: ['1.080 LED', 'Oksijen beslemeli 6 renkli yüz maskesi', '4 bölgeli lenf masajı', 'Termal ısı'],
   },
   {
     slug: 'infra-step',
@@ -225,7 +338,12 @@ export const devices: Device[] = deviceInputs.map(d => ({
   ...d,
   image: d.image.startsWith('local:') ? LOCAL_DEVICES + d.image.slice(6) : UPLOADS + d.image,
   category: categories.find(c => c.slug === d.categorySlug)!.name,
+  longevity: LONGEVITY[d.slug],
 }))
+
+// The series in presentation order; Cryo Q One belongs to it and keeps its own category too
+export const longevityDevices = Object.keys(LONGEVITY).map(slug => devices.find(d => d.slug === slug)!)
+export const inCategory = (d: Device, slug: string) => d.categorySlug === slug || (slug === 'longevity' && Boolean(d.longevity))
 
 export const devicePath = (d: Device) => `/cihazlar/${d.slug}`
 export const byName = (name: string) => devices.find(d => d.name === name)!

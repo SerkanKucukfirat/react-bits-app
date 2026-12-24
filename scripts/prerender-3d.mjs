@@ -13,6 +13,7 @@ const posts = JSON.parse(fs.readFileSync('site-3d/src/blog/index.json', 'utf8'))
 
 const routes = [
   'cihazlar',
+  'longevity',
   'markalar',
   'hakkimizda',
   'is-ortaklarimiz',
@@ -35,6 +36,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 // so no two pages share one in the static HTML.
 const pageMeta = {
   cihazlar: ['Cihazlarımız', 'Avrupa Birliği’nde üretilen zayıflama, incelme ve wellness teknolojileri. Güzellik merkezi, klinik ve spa için doğru Slimwell cihazını keşfedin.'],
+  longevity: ['Longevity serisi', 'Slimwell Longevity serisi: Cryo Q One, Halo ReNew, PEMF Bed, Red Couch 360 ve Red Couch Oxy. Beş cihaz, tek bir yenilenme yolculuğu.'],
   markalar: ['Dünya markaları, tek çatı', 'Slimwell Group markaları: özgün AR-GE markalarımız Playskin ve Protocol Stria ile Türkiye distribütörü olduğumuz Casmara, Ericson Laboratoire ve WishPro.'],
   hakkimizda: ['Hakkımızda', '2015’ten bu yana “İncelmede Devrim” vizyonuyla zayıflama, wellness ve güzellik teknolojileri sunan Slimwell Group’u tanıyın.'],
   'is-ortaklarimiz': ['İş Ortaklarımız', 'Türkiye’nin 81 ilinde güzellik merkezleri, klinikler ve spalarla birlikte büyüyoruz. Slimwell iş ortaklarını tanıyın.'],
