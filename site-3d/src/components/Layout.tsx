@@ -132,7 +132,10 @@ function Nav() {
             </div>
           </div>
           <div className="nav-item" onClick={closeDrop} onMouseLeave={reopenDrop}>
-            <NavLink to="/longevity">Longevity</NavLink>
+            <NavLink to="/longevity" className="nav-academy nav-red">
+              <span className="nav-academy-dot" aria-hidden />
+              Longevity
+            </NavLink>
             <div className="nav-drop">
               <Link to="/longevity">Tüm seri</Link>
               {longevityDevices.map(d => (
