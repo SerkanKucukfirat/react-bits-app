@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CLASSIC, HEOCADEMY_URL, LOGO, WHATSAPP, categories, corporatePages, devicePage, longevityDevices } from '../content'
 import { Footer } from './Sections'
+import { LogoNewYear, Snowfall } from './NewYear'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -118,6 +119,7 @@ function Nav() {
       <header ref={ref} className="nav">
         <Link to="/" className="nav-logo" aria-label="Slimwell Group ana sayfa">
           <img src={LOGO} alt="Slimwell Group" />
+          <LogoNewYear />
         </Link>
         <nav className="nav-links" aria-label="Ana menü">
           <div className="nav-item" onClick={closeDrop} onMouseLeave={reopenDrop}>
@@ -236,6 +238,7 @@ export default function Layout() {
     <>
       <div className="grain" aria-hidden />
       <div className="curtain" ref={curtain} aria-hidden />
+      <Snowfall />
       <Nav />
       <main>
         <Outlet />
