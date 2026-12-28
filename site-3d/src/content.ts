@@ -137,6 +137,9 @@ const CUTOUTS = new Set([
 const CUTOUT_VERSION = '7'
 export const cutoutOf = (d: Device) => (CUTOUTS.has(d.slug) ? `${CLASSIC}devices/3d/${d.slug}.webp?v=${CUTOUT_VERSION}` : undefined)
 
+// The company's page on Kariyer.net, with its open positions
+export const CAREER_URL = 'https://www.kariyer.net/firma-profil/slimwell-group-a-s-171009-182553'
+
 export const corporatePages = [
   { to: '/hakkimizda', label: 'Hakkımızda' },
   { to: '/is-ortaklarimiz', label: 'İş Ortaklarımız' },

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
+  CAREER_URL,
   ABOUT_TEXT,
   ADDRESS,
   CLASSIC,
@@ -275,6 +276,11 @@ export function Footer() {
               ))}
               <li>
                 <Link to="/teknik-servis">Teknik servis</Link>
+              </li>
+              <li>
+                <a href={CAREER_URL} target="_blank" rel="noreferrer">
+                  Kariyer
+                </a>
               </li>
             </ul>
           </div>
