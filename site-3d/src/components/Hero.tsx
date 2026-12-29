@@ -117,6 +117,7 @@ export default function Hero() {
                 </div>
               ))}
               <div className="screen-sheen" />
+              {s.href && <a className="screen-link" href={s.href} target="_blank" rel="noreferrer" aria-label={`${s.title} sitesini aç`} />}
               {s.to && <Link className="screen-link" to={s.to} aria-label={`${s.title} sayfasını aç`} />}
               <div className={`screen-caption ${s.series ? 'is-series' : ''}`} key={index}>
                 <span className="eyebrow">{s.eyebrow}</span>
