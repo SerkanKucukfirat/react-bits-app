@@ -5,6 +5,7 @@ import {
   BrandsPage,
   CertificatesPage,
   ContactPage,
+  CookiePage,
   FairsPage,
   FaqPage,
   PartnersPage,
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="sertifika-ve-belgelerimiz" element={<CertificatesPage />} />
           <Route path="sik-sorulan-sorular" element={<FaqPage />} />
           <Route path="gizlilik-politikamiz" element={<PrivacyPage />} />
+          <Route path="cerez-aydinlatma-metni" element={<CookiePage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="heocademy" element={<AcademyPage />} />

@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CAREER_URL, CLASSIC, HEOCADEMY_URL, LOGO, WHATSAPP, categories, corporatePages, devicePage, longevityDevices } from '../content'
 import { Footer } from './Sections'
+import CookieConsent from './CookieConsent'
 import { LogoNewYear, Snowfall } from './NewYear'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -237,7 +238,7 @@ function Nav() {
   )
 }
 
-// The site changes pages without reloading, so the tags in index.html only see the first page.
+// The site changes pages without reloading, so the tags loaded by consent.ts only see the first page.
 // Each later page change is reported here: Meta Pixel PageView, and a dataLayer event for GTM
 // (GA4 itself also counts these through its "page changes based on browser history" setting).
 type Tracking = { fbq?: (...args: unknown[]) => void; dataLayer?: unknown[] }
@@ -272,6 +273,7 @@ export default function Layout() {
       <Footer />
       <CareerButton />
       <WhatsAppButton />
+      <CookieConsent />
     </>
   )
 }

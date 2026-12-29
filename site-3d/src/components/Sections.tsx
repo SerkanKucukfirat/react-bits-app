@@ -20,6 +20,7 @@ import {
   technologies,
   imgProps,
 } from '../content'
+import { openCookieSettings } from '../consent'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -281,6 +282,14 @@ export function Footer() {
                 <a href={CAREER_URL} target="_blank" rel="noreferrer">
                   Kariyer
                 </a>
+              </li>
+              <li>
+                <Link to="/cerez-aydinlatma-metni">Çerez Aydınlatma Metni</Link>
+              </li>
+              <li>
+                <button type="button" className="ck-foot" onClick={openCookieSettings}>
+                  Çerez ayarları
+                </button>
               </li>
             </ul>
           </div>

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import { openCookieSettings } from '../consent'
+import { cookieGroups } from '../cookies'
 import RequestForm, { type Field } from '../components/RequestForm'
 import { tilt, untilt, useReveal } from '../components/useReveal'
 import {
@@ -264,6 +266,92 @@ export function FaqPage() {
   )
 }
 
+export function CookiePage() {
+  const ref = useRef<HTMLDivElement>(null)
+  useReveal(ref)
+  return (
+    <div ref={ref}>
+      <PageHero eyebrow="Kurumsal" title="Çerez Aydınlatma Metni" text="Bu sitede hangi çerezlerin, neden kullanıldığı ve tercihinizi nasıl değiştireceğiniz." crumbs={CRUMB} />
+      <section className="wrap legal">
+        <article className="reveal">
+          <h2>Veri sorumlusu</h2>
+          <p>
+            Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m. 10 uyarınca veri sorumlusu sıfatıyla Slimwell Group tarafından hazırlanmıştır. Bu sitede hangi çerezlerin, hangi amaçla ve ne kadar süreyle kullanıldığını anlatır.
+          </p>
+        </article>
+        <article className="reveal">
+          <h2>Çerez nedir?</h2>
+          <p>
+            Çerez, sitenin tarayıcınıza kaydettiği küçük bir bilgi dosyasıdır. Birinci taraf çerezleri bu sitenin adresi, üçüncü taraf çerezleri başka bir adres yerleştirir. Tarayıcınızın yerel depolama alanında tutulan benzer kayıtlar da bu metnin kapsamındadır.
+          </p>
+        </article>
+        <article className="reveal">
+          <h2>Tercihiniz nasıl çalışır?</h2>
+          <p>
+            Zorunlu olan dışındaki çerezler siz izin verene kadar çalışmaz. Analiz ve reklam için ayrı ayrı izin verebilirsiniz. İzin vermemeniz siteyi kullanmanızı etkilemez.
+          </p>
+          <p>
+            Tercihinizi istediğiniz an değiştirebilir veya izninizi geri alabilirsiniz:{' '}
+            <button type="button" className="ck-foot ck-inline" onClick={openCookieSettings}>
+              Çerez ayarlarını aç
+            </button>
+            . İzni geri aldığınızda bu sitenin yerleştirdiği analiz ve reklam çerezleri silinir. Üçüncü taraf çerezlerini tarayıcınızın ayarlarından silebilirsiniz. Tercihiniz 180 gün sonra yeniden sorulur.
+          </p>
+        </article>
+        <article className="reveal">
+          <h2>Kullandığımız çerezler</h2>
+          {cookieGroups.map(g => (
+            <div key={g.title}>
+              <h3>{g.title}</h3>
+              <p>{g.basis}</p>
+              <div className="ck-table" tabIndex={0} role="region" aria-label={`${g.title} çerezleri`} data-lenis-prevent-horizontal>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Çerez</th>
+                      <th scope="col">Amacı</th>
+                      <th scope="col">Taraf</th>
+                      <th scope="col">Süresi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.rows.map(r => (
+                      <tr key={r.name}>
+                        <th scope="row">{r.name}</th>
+                        <td>{r.purpose}</td>
+                        <td>{r.party}</td>
+                        <td>{r.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <p>
+            Ahrefs Web Analytics çerez yerleştirmez; analiz izni verirseniz sayfa ziyaretlerini sayar.
+          </p>
+          <p>
+            Sitedeki Google haritasını siz açarsanız Google kendi çerezlerini kullanabilir. Açmadığınız sürece yüklenmez.
+          </p>
+        </article>
+        <article className="reveal">
+          <h2>İşlenen veriler ve aktarım</h2>
+          <p>
+            Bu çerezlerle IP adresiniz, cihaz ve tarayıcı bilginiz, çerez kimliğiniz ve sitedeki hareketleriniz otomatik yolla işlenir. İzin verdiğiniz amaçla sınırlı olarak Google, Meta, Microsoft ve Ahrefs’e aktarılır. Bu şirketlerin sunucuları yurt dışında bulunabilir.
+          </p>
+        </article>
+        <article className="reveal">
+          <h2>Haklarınız</h2>
+          <p>
+            KVKK m. 11 kapsamındaki taleplerinizi {ADDRESS} adresine yazılı olarak veya <a href={`mailto:${EMAIL}`}>{EMAIL}</a> adresine e-postayla iletebilirsiniz.
+          </p>
+        </article>
+      </section>
+    </div>
+  )
+}
+
 export function PrivacyPage() {
   const ref = useRef<HTMLDivElement>(null)
   useReveal(ref)
@@ -278,6 +366,11 @@ export function PrivacyPage() {
             {sec.paragraphs.map(p => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
+            {sec.title.startsWith('Çerez') && (
+              <p>
+                <Link to="/cerez-aydinlatma-metni">Çerez Aydınlatma Metni</Link>
+              </p>
+            )}
             {sec.list && (
               <ul>
                 {sec.list.map(li => (
@@ -288,6 +381,19 @@ export function PrivacyPage() {
           </article>
         ))}
       </section>
+    </div>
+  )
+}
+
+function MapFrame() {
+  const [show, setShow] = useState(false)
+  if (show) return <iframe title="Slimwell Group konumu" src={MAP_EMBED} referrerPolicy="no-referrer-when-downgrade" />
+  return (
+    <div className="map-ask">
+      <button type="button" className="btn glass" onClick={() => setShow(true)}>
+        Haritayı göster
+      </button>
+      <p>Harita Google’dan yüklenir. Google kendi çerezlerini kullanabilir.</p>
     </div>
   )
 }
@@ -369,7 +475,7 @@ export function ContactPage() {
             <h2>Slimwell Group</h2>
             <p>{ADDRESS}</p>
           </div>
-          <iframe title="Slimwell Group konumu" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <MapFrame />
         </div>
       </section>
     </div>

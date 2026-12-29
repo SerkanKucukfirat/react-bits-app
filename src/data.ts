@@ -531,8 +531,8 @@ export const privacySections: { title: string; paragraphs: string[]; list?: stri
   {
     title: 'Çerez (Cookie) Kullanımı',
     paragraphs: [
-      '4.1. Sitemizde kullanımı kolaylaştırmak ve özelleştirmek amacıyla çerezler kullanılmaktadır. Çerezler, tarayıcı tarafından cihaza yerleştirilen küçük metin dosyalarıdır. Kullandığımız çerezler kişisel veri saklamaz, anonimdir.',
-      '4.2. Kullanıcı tarayıcıyı çerezleri reddedecek şekilde ayarlayabilir; ancak çerezler kabul edilmediğinde sitenin tüm özelliklerine erişim mümkün olmayabilir. Çerez ayarlarını değiştirmediği sürece Kullanıcı çerez kullanımına onay vermiş kabul edilir.',
+      '4.1. Sitemizde kullanımı kolaylaştırmak ve özelleştirmek amacıyla çerezler kullanılmaktadır. Çerezler, tarayıcı tarafından cihaza yerleştirilen küçük metin dosyalarıdır. Zorunlu çerezler dışında kalan analiz ve reklam çerezleri kişisel veri işleyebilir ve yalnızca Kullanıcı açık rıza verirse çalışır.',
+      '4.2. Kullanıcı siteye ilk girişinde çerezleri kabul edebilir, reddedebilir veya amaca göre seçebilir. Tercihini sayfanın altındaki “Çerez ayarları” bağlantısından istediği zaman değiştirebilir, verdiği izni geri alabilir. Çerezleri reddetmek sitenin kullanımını etkilemez. Çerezlerin adı, amacı ve süresi Çerez Aydınlatma Metni’nde yer alır.',
     ],
   },
   {
