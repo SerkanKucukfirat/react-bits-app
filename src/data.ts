@@ -360,7 +360,7 @@ export const featuredDevices = [
 ]
 
 export const brands = [
-  { name: 'Playskin', image: `${UPLOADS}2026/12/Playskin-Cam-Cilt.webp`, url: 'https://www.playskin.com.tr/' },
+  { name: 'Playskin', image: `${UPLOADS}2026/12/Kore-Cam-Cilt.webp`, url: 'https://www.playskin.com.tr/' },
   { name: 'Protocol Stria', image: `${UPLOADS}2026/10/Protokol-Stria.webp`, url: 'https://protocolstria.com/' },
   { name: 'Casmara', image: `${UPLOADS}2026/10/Casmara.webp`, url: 'https://www.casmaratr.com/' },
   { name: 'Ericson Laboratoire', image: `${UPLOADS}2026/10/Ericson.webp`, url: 'https://www.ericsonlaboratoireturkiye.com.tr/' },

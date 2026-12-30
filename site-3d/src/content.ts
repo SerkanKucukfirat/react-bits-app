@@ -38,10 +38,11 @@ export const HEOCADEMY_URL = 'https://slimwell.heocademy.com'
 export const CLASSIC = import.meta.env.BASE_URL.replace(/3d\/$/, '')
 // Slider and brand images: a 1242 px copy for ordinary screens, the 1672 px original for sharp (retina) ones.
 // Images without a "-1242" copy are served as they are.
-const HAS_1242 = /\/(Playskin-Cam-Cilt|Protokol-Stria|Casmara|Ericson|Wishpro|Cryo|slider-1|Longevity)\.webp$/
+const HAS_1242 = /\/(Kore-Cam-Cilt|Protokol-Stria|Casmara|Ericson|Wishpro|Cryo|slider-1|Longevity)\.webp$/
+const HAS_2400 = /\/Kore-Cam-Cilt\.webp$/
 export const imgProps = (src: string, sizes: string) =>
   HAS_1242.test(src)
-    ? { src, srcSet: `${src.replace(/\.webp$/, '-1242.webp')} 1242w, ${src} 1672w`, sizes, width: 1672, height: 941 }
+    ? { src, srcSet: `${src.replace(/\.webp$/, '-1242.webp')} 1242w, ${src} 1672w${HAS_2400.test(src) ? `, ${src.replace(/\.webp$/, '-2400.webp')} 2400w` : ''}`, sizes, width: 1672, height: 941 }
     : { src }
 export const devicePage = (d: Device) => `/cihazlar/${d.slug}`
 
